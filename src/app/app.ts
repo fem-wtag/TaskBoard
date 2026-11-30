@@ -1,14 +1,14 @@
 import { Component, computed, effect, inject, OnDestroy, OnInit, signal } from '@angular/core';
-import { Task } from './task.model';
 import { TaskForm } from './task-form/task-form';
 import { TaskItem } from './task-item/task-item';
 import { FormsModule } from '@angular/forms';
 import { TaskService } from './services/task.service';
+import { PrioritySummary } from './priority-summary/priority-summary';
 
 const STORAGE_KEY = 'angular-singal-tasks';
 
 @Component({
-  imports: [FormsModule, TaskForm, TaskItem],
+  imports: [FormsModule, TaskForm, TaskItem, PrioritySummary],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -20,6 +20,7 @@ export class App implements OnInit, OnDestroy {
   searchquery = signal('');
   reportOutput = signal('');
   secondsOpen = signal(0);
+  showSummary = signal(false);
 
   private timerId?: ReturnType<typeof setInterval>;
 

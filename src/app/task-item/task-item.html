@@ -15,7 +15,22 @@
       </small>
     </div>
 
-    <span class="badge">{{ task.priority | priorityLabel: true | uppercase }}</span>
+    <span class="badge">
+      @switch (task.priority) {
+        @case ('High') {
+          ▲ High Priority
+        }
+        @case ('Medium') {
+          ● Medium Priority
+        }
+        @case ('Low') {
+          ▼ Low Priority
+        }
+        @default {
+          {{ task.priority }}
+        }
+      }
+    </span>
 
     @if (task.isUrgent) {
       <span class="urgent-tag">URGENT</span>
