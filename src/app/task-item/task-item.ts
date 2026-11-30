@@ -3,7 +3,6 @@ import {
   computed,
   inject,
   Input,
-  input,
   OnChanges,
   OnDestroy,
   OnInit,
@@ -11,15 +10,14 @@ import {
   SimpleChanges,
 } from '@angular/core';
 import { Task } from '../task.model';
-import { DatePipe, NgStyle, UpperCasePipe } from '@angular/common';
+import { DatePipe, NgStyle } from '@angular/common';
 import { UrgentHighlight } from '../urgent-highlight';
 import { TruncatePipe } from '../truncate-pipe';
-import { PriorityLabelPipe } from '../priority-label-pipe';
 import { CardActivityService } from '../services/card-activity.service';
 import { TaskService } from '../services/task.service';
 
 @Component({
-  imports: [NgStyle, UrgentHighlight, DatePipe, UpperCasePipe, TruncatePipe, PriorityLabelPipe],
+  imports: [NgStyle, UrgentHighlight, DatePipe, TruncatePipe],
   selector: 'app-task-item',
   providers: [CardActivityService],
   styleUrl: './task-item.css',

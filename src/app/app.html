@@ -12,6 +12,9 @@
       {{ hideCompleted() ? 'Show Completed' : 'Hide Completed' }}
     </button>
     <button (click)="exportSummary()">Export Report</button>
+    <button (click)="showSummary.update((v) => !v)">
+      {{ showSummary() ? 'Hide Summary' : 'Priority Summary' }}
+    </button>
   </div>
 
   @if (reportOutput()) {
@@ -28,5 +31,17 @@
         <app-task-item [task]="task" />
       }
     </div>
+  }
+
+  @defer (when showSummary()) {
+    @if (showSummary()) {
+      <app-priority-summary></app-priority-summary>
+    }
+  } @placeholder {
+    <p class="empty-state">Click "Priority Summary" to load task breakdown.</p>
+  } @loading (minimum 200ms) {
+    <p class="empty-state">Loading summary...</p>
+  } @error {
+    <p class="empty-state">Could not load priority summary</p>
   }
 </main>
