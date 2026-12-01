@@ -1,38 +1,58 @@
 import { Component, inject, output, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Priority, Task } from '../task.model';
 import { TaskService } from '../services/task.service';
 
 @Component({
   selector: 'app-task-form',
-  imports: [FormsModule],
+  imports: [ReactiveFormsModule],
   styleUrl: './task-form.css',
   templateUrl: './task-form.html',
 })
 export class TaskForm {
   private taskService = inject(TaskService);
 
-  title = signal('');
-  priority = signal<Priority>('Medium');
-  isUrgent = signal(false);
+  taskForm = new FormGroup({
+    title: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.minLength(3)],
+    }),
+    priority: new FormControl<Priority>('Medium', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+    isUrgent: new FormControl(false, {
+      nonNullable: true,
+    }),
+  });
 
-  taskCreated = output<Task>();
+  get titleControl(): FormControl<string> {
+    return this.taskForm.controls.title;
+  }
 
   onSubmit(): void {
-    const trimmedTitle = this.title().trim();
+    if (this.taskForm.invalid) {
+      this.taskForm.markAllAsTouched();
+      return;
+    }
+
+    const { title, priority, isUrgent } = this.taskForm.getRawValue();
+    const trimmedTitle = title.trim();
     if (!trimmedTitle) return;
 
     this.taskService.addTask({
       id: Date.now(),
       title: trimmedTitle,
-      priority: this.priority(),
-      isUrgent: this.isUrgent(),
+      priority,
+      isUrgent,
       completed: false,
       createdAt: Date.now(),
     });
 
-    this.title.set('');
-    this.priority.set('Medium');
-    this.isUrgent.set(false);
+    this.taskForm.reset({
+      title: '',
+      priority: 'Medium',
+      isUrgent: false,
+    });
   }
 }

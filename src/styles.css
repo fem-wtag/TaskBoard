@@ -148,3 +148,16 @@ body {
   margin: 0.4rem 0 0;
   padding-left: 1.2rem;
 }
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 200px;
+}
+
+.error-text {
+  color: #c53030;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}

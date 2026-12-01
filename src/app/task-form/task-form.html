@@ -1,16 +1,29 @@
-<form (ngSubmit)="onSubmit()" class="task-form">
-  <input type="text" name="title" placeholder="Enter a new task..." [(ngModel)]="title" required />
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
+  <div class="field-group">
+    <input type="text" formControlName="title" placeholder="Enter a new task..." />
 
-  <select name="priority" [(ngModel)]="priority">
+    @if (titleControl.invalid && (titleControl.firty || titleControl.touched)) {
+      <small class="error-text">
+        @if (titleControl.hasError('required')) {
+          Task title is required.
+        } @else if (titleControl.hasError('minlength')) {
+          Title must be at least
+          {{ titleControl.getError('minlength').requiredLength }} characters
+        }
+      </small>
+    }
+  </div>
+
+  <select formControlName="priority">
     <option value="Low">Low Priority</option>
     <option value="Medium">Medium Priority</option>
     <option value="High">High Priority</option>
   </select>
 
   <label class="urgent-checkout">
-    <input type="checkbox" name="isUrgent" [(ngModel)]="isUrgent" />
+    <input type="checkbox" formControlName="isUrgent" />
     Urgent
   </label>
 
-  <button type="submit">Add Task</button>
+  <button type="submit" [disabled]="taskForm.invalid">Add Task</button>
 </form>
