@@ -1,47 +1,10 @@
 <main class="container">
-  <h1>Task &amp; Priority Board</h1>
+  <header class="app-header">
+    <h1>Task &amp; Priority Board</h1>
+    <nav class="nav-links">
+      <a routerLink="/board" routerLinkActive="active-link">Board</a>
+    </nav>
+  </header>
 
-  <app-task-form />
-
-  <div class="toolbar">
-    <span>
-      {{ taskService.remainingCount() }} of {{ taskService.tasks().length }} remaining · Session:
-      {{ secondsOpen() }}s
-    </span>
-    <button (click)="hideCompleted.update((val) => !val)">
-      {{ hideCompleted() ? 'Show Completed' : 'Hide Completed' }}
-    </button>
-    <button (click)="exportSummary()">Export Report</button>
-    <button (click)="showSummary.update((v) => !v)">
-      {{ showSummary() ? 'Hide Summary' : 'Priority Summary' }}
-    </button>
-  </div>
-
-  @if (reportOutput()) {
-    <pre class="report-box">{{ reportOutput() }}</pre>
-  }
-
-  @if (taskService.tasks().length === 0) {
-    <p class="empty-state">No tasks yet. Add one above!</p>
-  } @else if (visibleTasks().length === 0) {
-    <p class="empty-state">All tasks are completed and hidden!</p>
-  } @else {
-    <div class="task-list">
-      @for (task of visibleTasks(); track task.id) {
-        <app-task-item [task]="task" />
-      }
-    </div>
-  }
-
-  @defer (when showSummary()) {
-    @if (showSummary()) {
-      <app-priority-summary></app-priority-summary>
-    }
-  } @placeholder {
-    <p class="empty-state">Click "Priority Summary" to load task breakdown.</p>
-  } @loading (minimum 200ms) {
-    <p class="empty-state">Loading summary...</p>
-  } @error {
-    <p class="empty-state">Could not load priority summary</p>
-  }
+  <router-outlet />
 </main>

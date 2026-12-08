@@ -37,5 +37,8 @@
     }
   </div>
 
-  <button class="delete-btn" (click)="taskService.removeTask(task.id)">Delete</button>
+  <div class="card-actions">
+    <a [routerLink]="['/tasks', task.id]" class="detail-link">Details</a>
+    <button class="delete-btn" (click)="taskService.removeTask(task.id)">Delete</button>
+  </div>
 </div>

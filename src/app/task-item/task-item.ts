@@ -15,9 +15,10 @@ import { UrgentHighlight } from '../urgent-highlight';
 import { TruncatePipe } from '../truncate-pipe';
 import { CardActivityService } from '../services/card-activity.service';
 import { TaskService } from '../services/task.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [NgStyle, UrgentHighlight, DatePipe, TruncatePipe],
+  imports: [NgStyle, UrgentHighlight, DatePipe, TruncatePipe, RouterLink],
   selector: 'app-task-item',
   providers: [CardActivityService],
   styleUrl: './task-item.css',

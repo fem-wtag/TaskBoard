@@ -2,7 +2,7 @@
   <div class="field-group">
     <input type="text" formControlName="title" placeholder="Enter a new task..." />
 
-    @if (titleControl.invalid && (titleControl.firty || titleControl.touched)) {
+    @if (titleControl.invalid && (titleControl.dirty || titleControl.touched)) {
       <small class="error-text">
         @if (titleControl.hasError('required')) {
           Task title is required.

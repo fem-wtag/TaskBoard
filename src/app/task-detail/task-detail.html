@@ -1,0 +1,30 @@
+<section class="detail-card">
+  <a routerLink="/board" class="back-link">&larr; Back to Board</a>
+
+  @if (task(); as currentTask) {
+    <h2>{{ currentTask.title }}</h2>
+
+    <dl class="meta-grid">
+      <dt>Route ID Param</dt>
+      <dd>#{{ id() }}</dd>
+
+      <dt>Priority</dt>
+      <dd>{{ currentTask.priority | priorityLabel: true | uppercase }}</dd>
+
+      <dt>Urgent</dt>
+      <dd>{{ currentTask.isUrgent ? 'Yes' : 'No' }}</dd>
+
+      <dt>Status</dt>
+      <dd>{{ currentTask.completed ? 'Completed' : 'In Progress' }}</dd>
+
+      <dt>Created</dt>
+      <dd>{{ currentTask.createdAt | date: 'medium' }}</dd>
+    </dl>
+
+    <button (click)="toggleStatus()">
+      Mark as {{ currentTask.completed ? 'Incomplete' : 'Completed' }}
+    </button>
+  } @else {
+    <p class="empty-state">Task not found.</p>
+  }
+</section>
