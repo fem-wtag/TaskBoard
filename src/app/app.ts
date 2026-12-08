@@ -4,11 +4,12 @@ import { TaskItem } from './task-item/task-item';
 import { FormsModule } from '@angular/forms';
 import { TaskService } from './services/task.service';
 import { PrioritySummary } from './priority-summary/priority-summary';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 const STORAGE_KEY = 'angular-singal-tasks';
 
 @Component({
-  imports: [FormsModule, TaskForm, TaskItem, PrioritySummary],
+  imports: [FormsModule, RouterLink, RouterOutlet, RouterLinkActive],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

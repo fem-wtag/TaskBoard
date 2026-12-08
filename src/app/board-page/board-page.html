@@ -1,0 +1,47 @@
+<app-task-form />
+
+<div class="toolbar">
+  <span> {{ taskService.remainingCount() }} of {{ taskService.tasks().length }} remaining </span>
+
+  <div class="toolbar-controls">
+    <input type="text" placeholder="Filter tasks..." [(ngModel)]="searchQuery" />
+
+    <button (click)="hideCompleted.update((val) => !val)">
+      {{ hideCompleted() ? 'Show Completed' : 'Hide Completed' }}
+    </button>
+
+    <button (click)="toggleSummary()">
+      {{ showSummary() ? 'Hide Summary' : 'Priority Summary' }}
+    </button>
+
+    <button (click)="exportSummary()">Export Report</button>
+  </div>
+</div>
+
+@if (reportOutput()) {
+  <pre class="report-box">{{ reportOutput() }}</pre>
+}
+
+@defer (when hasOpenedSummary()) {
+  @if (showSummary()) {
+    <app-priority-summary />
+  }
+} @placeholder {
+  <p class="empty-state">Click "Priority Summary" to load task breakdown</p>
+} @loading (minimum 200ms) {
+  <p class="empty-state">Loading summary...</p>
+} @error {
+  <p class="empty-state">Could not load priority summary.</p>
+}
+
+@if (taskService.tasks().length === 0) {
+  <p class="empty-state">No tasks yet. Add one above!</p>
+} @else if (visibleTasks().length === 0) {
+  <p class="empty-state">No matching tasks found.</p>
+} @else {
+  <div class="task-list">
+    @for (task of visibleTasks(); track task.id) {
+      <app-task-item [task]="task" />
+    }
+  </div>
+}
