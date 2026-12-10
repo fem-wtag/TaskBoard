@@ -3,6 +3,7 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { DatePipe } from '@angular/common';
 import { PriorityLabelPipe } from './priority-label-pipe';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -11,5 +12,6 @@ export const appConfig: ApplicationConfig = {
     DatePipe,
     PriorityLabelPipe,
     provideRouter(routes),
+    provideHttpClient(withFetch()),
   ],
 };
