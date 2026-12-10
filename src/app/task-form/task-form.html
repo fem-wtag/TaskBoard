@@ -25,5 +25,10 @@
     Urgent
   </label>
 
+  <label class="urgent-check">
+    <input type="checkbox" formControlName="sendToApi" />
+    POST to API
+  </label>
+
   <button type="submit" [disabled]="taskForm.invalid">Add Task</button>
 </form>

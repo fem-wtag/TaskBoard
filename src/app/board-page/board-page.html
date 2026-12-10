@@ -14,9 +14,21 @@
       {{ showSummary() ? 'Hide Summary' : 'Priority Summary' }}
     </button>
 
+    <button
+      class="sync-btn"
+      (click)="taskService.syncFromApi()"
+      [disabled]="taskService.isLoading()"
+    >
+      {{ taskService.isLoading() ? 'Syncing...' : 'Sync API' }}
+    </button>
+
     <button (click)="exportSummary()">Export Report</button>
   </div>
 </div>
+
+@if (taskService.apiError(); as errMsg) {
+  <p class="error-banner">{{ errMsg }}</p>
+}
 
 @if (reportOutput()) {
   <pre class="report-box">{{ reportOutput() }}</pre>

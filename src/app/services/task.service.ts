@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { PriorityLabelPipe } from '../priority-label-pipe';
 import { Task } from '../task.model';
+import { CreateTaskPayload, TaskApiService } from './task-api.service';
 
 const STORAGE_KEY = 'angular-signal-tasks';
 
@@ -11,9 +12,13 @@ const STORAGE_KEY = 'angular-signal-tasks';
 export class TaskService {
   private datePipe = inject(DatePipe);
   private priorityType = inject(PriorityLabelPipe);
+  private api = inject(TaskApiService);
 
   private _tasks = signal<Task[]>(this.loadInitialTasks());
   readonly tasks = this._tasks.asReadonly();
+
+  isLoading = signal(false);
+  apiError = signal<string | null>(null);
 
   readonly remainingCount = computed(() => this._tasks().filter((t) => !t.completed).length);
 
@@ -46,6 +51,38 @@ export class TaskService {
       return `${index + 1}. ${check} ${task.title} - ${priorityText} (${createdDate})`;
     });
     return `Task Report (${timestamp})\n\n${lines.join('\n') || 'No tasks available. '}`;
+  }
+
+  syncFromApi(): void {
+    this.isLoading.set(true);
+    this.apiError.set(null);
+
+    this.api.fetchSampleTasks().subscribe({
+      next: (remoteTasks) => {
+        this._tasks.set(remoteTasks);
+        this.isLoading.set(false);
+      },
+      error: (err: Error) => {
+        this.apiError.set(err.message);
+        this.isLoading.set(false);
+      },
+    });
+  }
+
+  addTaskViaApi(payload: CreateTaskPayload): void {
+    this.isLoading.set(true);
+    this.apiError.set(null);
+
+    this.api.createRemoteTask(payload).subscribe({
+      next: (createdTask) => {
+        this._tasks.update((current) => [createdTask, ...current]);
+        this.isLoading.set(false);
+      },
+      error: (err: Error) => {
+        this.apiError.set(err.message);
+        this.isLoading.set(false);
+      },
+    });
   }
 
   private loadInitialTasks(): Task[] {

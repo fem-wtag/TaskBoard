@@ -24,6 +24,9 @@ export class TaskForm {
     isUrgent: new FormControl(false, {
       nonNullable: true,
     }),
+    sendToApi: new FormControl(false, {
+      nonNullable: true,
+    }),
   });
 
   get titleControl(): FormControl<string> {
@@ -36,23 +39,32 @@ export class TaskForm {
       return;
     }
 
-    const { title, priority, isUrgent } = this.taskForm.getRawValue();
+    const { title, priority, isUrgent, sendToApi } = this.taskForm.getRawValue();
     const trimmedTitle = title.trim();
     if (!trimmedTitle) return;
 
-    this.taskService.addTask({
-      id: Date.now(),
+    const payload = {
       title: trimmedTitle,
       priority,
       isUrgent,
       completed: false,
       createdAt: Date.now(),
-    });
+    };
+
+    if (sendToApi) {
+      this.taskService.addTaskViaApi(payload);
+    } else {
+      this.taskService.addTask({
+        id: Date.now(),
+        ...payload,
+      });
+    }
 
     this.taskForm.reset({
       title: '',
       priority: 'Medium',
       isUrgent: false,
+      sendToApi: false,
     });
   }
 }
